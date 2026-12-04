@@ -1,4 +1,8 @@
-# AGENTS.md
+# DeckPad
+
+- Run `mise run gate` before every push (`hk.pkl` enforces this on `pre-push`).
+- Keep this single root `AGENTS.md`; never add `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.windsurfrules`, or `.clinerules`.
+- Standards baseline: `thedavidweng/home` (`docs/standards.md`).
 
 ## Agent skills
 
