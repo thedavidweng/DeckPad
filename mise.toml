@@ -1,0 +1,44 @@
+[tools]
+node = "lts"
+pnpm = "12.15.0"
+hk = "2.11.0"
+"aqua:jdx/jactionlint" = "2.6.0"
+zizmor = "1.31.1"
+
+[hooks]
+postinstall = "hk install --mise"
+
+[tasks.check]
+run = """
+pnpm typecheck
+python3 -m compileall -q main.py py_modules/deckpad tests
+"""
+
+[tasks.test]
+run = '''
+pnpm test:frontend
+if [ "$(uname -s)" = "Linux" ]; then
+  python3 -m unittest discover -s tests -t .
+else
+  echo "skipping Linux/BlueZ dbus Python tests on $(uname -s)"
+fi
+'''
+
+[tasks.build]
+run = "pnpm build"
+
+[tasks.lint-workflows]
+run = """
+jactionlint --profile default .github/workflows/*.yml
+zizmor --no-online-audits .github/workflows
+"""
+
+[tasks.conventions]
+run = '''
+for f in CLAUDE.md GEMINI.md .cursorrules .windsurfrules .clinerules CONTEXT.md .mise.toml; do
+  if [ -e "$f" ]; then echo "forbidden/legacy file: $f"; exit 1; fi
+done
+'''
+
+[tasks.gate]
+run = ["mise run check ::: test ::: build ::: lint-workflows ::: conventions"]
